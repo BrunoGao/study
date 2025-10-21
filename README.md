@@ -1,300 +1,362 @@
-# 学习助手 Pro 部署指南
+# 学习助手 Pro
 
-这是一个基于 FastAPI + Vue3 的智能试卷管理与学习跟踪系统，支持PDF试卷智能解析、题目自动提取、错题管理和学习统计等功能。
+**Claude Bluebook v1.2** - 企业级AI驱动开发体系
 
-## ✨ 核心功能
+这是一个基于 Claude AI 的高质量企业级开发框架，提供完整的开发方法论、质量保障体系和协作工作流。框架专为AI驱动开发而设计，包含标准化的提示词工程、质量门控系统和持续改进机制。
 
-### 📄 智能试卷管理
-- PDF试卷上传和预览
-- 多学科试卷分类管理（数学、语文、英语等）
-- 试卷信息自动识别和标注
+**版权所有**: © 2025 灵境万象智能科技有限公司
+**框架版本**: v1.2.0
+**发布日期**: 2025年1月18日
 
-### 🔍 题目智能提取
-- AI驱动的PDF文本层解析，速度快准确率高（95%+）
-- OCR备份解析，处理扫描版PDF
-- 自动识别题目类型（选择题、填空题、解答题等）
-- 智能提取题目图片（几何图形、函数图像等）
-- 数学符号自动修复和优化
+## ✨ 框架核心特性
 
-### 📊 错题管理系统
-- 智能错题收集和分类
-- 艾宾浩斯遗忘曲线复习提醒
-- 个性化学习计划生成
-- 错题复习统计和进度跟踪
+### 📘 Claude 蓝皮书系统
+- **企业级开发方法论**: 完整的AI驱动开发流程和最佳实践
+- **质量保障体系**: 6阶段质量门控系统，确保交付质量
+- **提示词工程**: 标准化模板库，支持语义化版本控制
+- **上下文连续性**: 跨会话上下文管理和自动加载机制
 
-### 📈 学习数据分析
-- 详细的学习进度统计
-- 多维度数据可视化
-- 学科强弱项分析
-- 学习效率评估
+### 🎯 AI 协作开发模式
+- **人机协作**: Claude作为主要开发者，人类提供指导和质量把控
+- **结构化工作流**: 4个开发阶段，从需求理解到交付部署
+- **自动化验证**: 持续质量监控和自动化合规检查
+- **持续改进**: 基于反馈的流程优化和AI协作模式改进
 
-### 🚀 性能特点
-- **超快解析速度**: 0.01秒完成一页试卷解析
-- **高准确率**: 文本识别准确率95%+，性能提升2900倍
-- **智能图片提取**: 自动关联题目与图片，完美显示数学图形
-- **热加载开发**: 前后端完整热加载支持
+### 🚀 质量门控系统
+- **需求理解门控**: ≥95%需求理解准确率
+- **设计方案门控**: 100%技术方案可行性验证
+- **编码质量门控**: 100%代码规范符合率，≥80%测试覆盖率
+- **功能测试门控**: 100%功能完整性和正确性
+- **性能门控**: API P95 ≤3s，≥1000并发用户
+- **安全门控**: 100%安全合规性检查
+
+### 📊 企业级治理
+- **AI伦理规范**: 公平性、透明度、隐私保护、人类监督
+- **合规框架**: OWASP Top 10、GDPR合规、RBAC访问控制
+- **质量度量**: 全方位指标体系和持续监控
+- **文档驱动**: 完整的技术文档和API规范
+
+### 🔧 开发效率提升
+- **快速启动**: 一键环境配置和上下文加载
+- **模板化开发**: 丰富的提示词模板和最佳实践库
+- **自动化集成**: CI/CD流水线集成和质量验证
+- **多项目支持**: 项目隔离和统一的开发体验
 
 ## 🚀 快速启动
 
-### 后端启动
+### 环境要求
 
-1. 进入后端目录：
+- **Python**: 3.8+
+- **操作系统**: macOS, Linux, Windows (WSL2)
+
+### 框架安装
+
+1. **克隆项目**：
 ```bash
-cd backend
+git clone <repository-url>
+cd words
 ```
 
-2. 安装依赖：
+2. **自动安装 Claude Bluebook**：
 ```bash
-pip install -r requirements.txt
+# 本地安装
+./scripts/install-claude-bluebook.sh
+
+# 全局安装 (推荐)
+./scripts/install-claude-bluebook.sh --user
 ```
 
-3. 启动后端服务：
+3. **加载开发上下文**：
 ```bash
-python main.py
+# 自动加载蓝皮书和开发上下文
+python3 scripts/claude-bluebook-loader.py --auto-load
+
+# 或使用快速启动脚本
+./claude.sh
 ```
 
-后端将在 `http://0.0.0.0:8888` 启动
+### 验证安装
 
-### 前端启动
-
-1. 进入前端目录：
+1. **检查系统状态**：
 ```bash
-cd frontend
+./status.sh
 ```
 
-2. 安装依赖：
+2. **验证蓝皮书加载**：
 ```bash
-npm install
+python3 scripts/claude-bluebook-loader.py --version
 ```
 
-3. 启动开发服务器：
+3. **查看可用命令**：
 ```bash
-npm run dev
+claude-bluebook --help
 ```
 
-前端将在 `http://localhost:3000` 启动 (如端口被占用会自动选择其他端口)
+### 开始开发
 
-## 📦 生产环境部署
+1. **启动新的开发会话**：
+```bash
+# 加载完整开发上下文
+python3 scripts/claude-bluebook-loader.py --auto-load
 
-### 方法1：使用 Docker (推荐)
+# 在Claude中使用生成的上下文开始协作开发
+```
 
-创建 `docker-compose.yml`：
+2. **使用提示词模板**：
+```bash
+# 查看可用的提示词模板
+ls prompts/
 
+# 使用特定模板
+cat prompts/development/api-development.md
+```
+
+3. **遵循质量标准**：
+   - 所有开发任务都遵循6阶段质量门控
+   - 使用企业级编码标准和最佳实践
+   - 确保文档完整性和测试覆盖率
+
+## 📦 企业级部署
+
+### 开发环境部署
+
+1. **项目级别部署**：
+```bash
+# 在项目根目录部署框架
+python3 scripts/claude-bluebook-loader.py --auto-load
+
+# 验证部署
+./status.sh
+```
+
+2. **全局部署** (推荐企业使用)：
+```bash
+# 全局安装框架
+./scripts/install-claude-bluebook.sh --user
+
+# 验证全局安装
+claude-bluebook --version
+```
+
+### CI/CD 集成
+
+1. **GitHub Actions 集成**：
 ```yaml
-version: '3.8'
-services:
-  backend:
-    build: ./backend
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./data:/app/data
-    environment:
-      - DATABASE_URL=sqlite:///./data/wordmaster.db
-  
-  frontend:
-    build: ./frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
+name: Claude Bluebook CI/CD
+on: [push, pull_request]
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Load Bluebook Context
+        run: python3 scripts/claude-bluebook-loader.py --auto-load
+      - name: Run Quality Gates
+        run: |
+          # 运行6阶段质量门控检查
+          python3 -c "
+          from scripts.claude_bluebook_loader import ClaudeBluebookLoader
+          loader = ClaudeBluebookLoader()
+          loader.validate_quality_gates()
+          "
 ```
 
-启动：
+2. **GitLab CI 集成**：
+```gitlab-ci
+stages:
+  - validate
+  - test
+  - deploy
+
+bluebook_validation:
+  stage: validate
+  script:
+    - python3 scripts/claude-bluebook-loader.py --auto-load
+    - python3 scripts/validate_quality_gates.py
+```
+
+### 多项目部署
+
+1. **模板项目创建**：
 ```bash
-docker-compose up -d
+# 创建新项目并集成 bluebook
+claude-bluebook init my-new-project
+cd my-new-project
+
+# 自动配置项目结构
+python3 scripts/setup-project-template.py
 ```
 
-### 方法2：使用 PM2
-
-1. 安装 PM2：
+2. **团队部署**：
 ```bash
-npm install -g pm2
+# 团队共享配置
+./scripts/deploy-team-config.sh --team="dev-team" --projects="project-a,project-b"
+
+# 统一更新框架版本
+claude-bluebook update --version=1.2.0 --global
 ```
 
-2. 启动后端：
+### 监控和维护
+
+1. **框架健康检查**：
 ```bash
-pm2 start "uvicorn main:app --host 0.0.0.0 --port 8000" --name wordmaster-backend
+# 检查框架状态
+./status.sh --detailed
+
+# 监控质量指标
+python3 scripts/monitor-quality-metrics.py
 ```
 
-3. 构建并启动前端：
+2. **更新和维护**：
 ```bash
-cd frontend
-npm run build
-pm2 serve dist 3000 --name wordmaster-frontend
+# 更新蓝皮书内容
+claude-bluebook update --fetch-latest
+
+# 备份配置和数据
+./scripts/backup-bluebook-config.sh
 ```
 
-### 方法3：使用 Nginx 反向代理
+## 🛠️ 技术架构
 
-Nginx 配置示例：
+### 框架核心
+- **Python 3.8+**: 框架主要开发语言
+- **Claude AI API**: 核心AI协作引擎
+- **JSON Schema**: 结构化数据管理和验证
+- **Semantic Versioning**: 提示词模板版本控制
 
-```nginx
-server {
-    listen 80;
-    server_name your-domain.com;
+### 质量保障系统
+- **静态代码分析**: 集成代码质量检查
+- **自动化测试**: ≥80% 测试覆盖率要求
+- **性能监控**: 实时性能指标收集
+- **安全扫描**: 漏洞检测和合规验证
 
-    # 前端静态文件
-    location / {
-        root /path/to/frontend/dist;
-        try_files $uri $uri/ /index.html;
-    }
+### 文档系统
+- **Markdown**: 文档编写和版本控制
+- **Mermaid**: 流程图和架构图表
+- **JSON**: 配置管理和数据交换
+- **YAML**: CI/CD 配置文件
 
-    # API 反向代理
-    location /api {
-        proxy_pass http://localhost:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    }
+### 提示词工程
+- **模板系统**: 结构化提示词模板库
+- **版本控制**: 语义化版本管理
+- **分类管理**: 按开发类型组织模板
+- **质量评估**: 提示词效果度量
+
+## 🔧 配置和定制
+
+### 环境配置
+
+1. **项目配置** (.claude-bluebook.json):
+```json
+{
+  "version": "1.2.0",
+  "project_name": "your-project",
+  "quality_standards": "enterprise",
+  "development_phases": 4
 }
 ```
 
-## 🌐 远程访问配置
+2. **用户配置** (.claude/config.yaml):
+```yaml
+user:
+  name: "Developer Name"
+  role: "Senior Full-Stack Developer"
+  preferences:
+    code_style: "pep8"
+    test_framework: "pytest"
+    documentation_style: "google"
+```
 
-### 云服务器部署
+### 定制化选项
 
-1. **阿里云/腾讯云/AWS**：
-   - 创建云服务器实例
-   - 配置安全组，开放 8000 和 3000 端口
-   - 使用上述部署方法
-
-2. **域名配置**：
-   - 购买域名并解析到服务器IP
-   - 配置 HTTPS (使用 Let's Encrypt)
-
-### 内网穿透 (开发测试)
-
-使用 ngrok 进行内网穿透：
-
+1. **质量标准定制**：
 ```bash
-# 安装 ngrok
-npm install -g ngrok
-
-# 穿透后端
-ngrok http 8000
-
-# 穿透前端
-ngrok http 3000
+# 调整质量门槛
+python3 scripts/configure-quality-standards.py \
+  --test-coverage=85 \
+  --complexity-limit=12 \
+  --performance-p95=2.5
 ```
 
-## 📚 初中英语单词导入
-
-系统已内置初中英语单词，启动后会自动导入。也可以手动导入：
-
-### 1. 使用 API 导入
-
+2. **提示词模板定制**：
 ```bash
-curl -X POST "http://localhost:8000/api/words/import" \
-  -H "Authorization: Bearer YOUR_TOKEN" \
-  -F "file=@initial_words.csv"
+# 添加自定义提示词模板
+./scripts/add-custom-prompt.sh \
+  --category="development" \
+  --name="microservice-api" \
+  --template="./templates/my-api.md"
 ```
 
-### 2. 使用前端界面导入
-
-1. 登录系统
-2. 进入"词库管理"页面
-3. 点击"导入单词"按钮
-4. 选择 CSV 或 JSON 文件
-
-### 3. CSV 格式示例
-
-```csv
-word,meaning,example,phrases,level
-abandon,放弃,He decided to abandon the project,abandon hope;abandon ship,middle_school
-ability,能力,She has the ability to learn quickly,have ability;ability to do,middle_school
-```
-
-### 4. JSON 格式示例
-
-```json
-[
-  {
-    "word": "abandon",
-    "meaning": "放弃",
-    "example": "He decided to abandon the project",
-    "phrases": ["abandon hope", "abandon ship"],
-    "level": "middle_school"
-  }
-]
-```
-
-## 🔧 环境变量配置
-
-后端环境变量 (可选)：
-
+3. **开发流程定制**：
 ```bash
-# .env 文件
-SECRET_KEY=your-super-secret-key-here
-DATABASE_URL=sqlite:///./wordmaster.db
-ACCESS_TOKEN_EXPIRE_MINUTES=30
+# 配置特定开发阶段
+python3 scripts/configure-workflow.py \
+  --phases=6 \
+  --gates="requirement,design,code,functionality,performance,security"
 ```
 
-## 📊 功能特性
+## 🔒 企业级安全
 
-### 🧠 学习算法
-- **SM-2 间隔重复算法**：个性化复习间隔
-- **主动回忆模式**：输入答案，模糊匹配
-- **多种学习模式**：抽认卡、选择题、完形填空
-- **双向练习**：英→中、中→英自动切换
+### AI 安全与合规
+- **AI 伦理准则**: 公平性、透明度、可解释性、隐私保护
+- **数据保护**: GDPR 合规，数据最小化原则
+- **访问控制**: 基于角色的访问控制 (RBAC)
+- **审计日志**: 完整的操作审计和追踪
 
-### 📈 智能分析
-- **学习统计**：准确率、连续天数、学习进度
-- **顽固词检测**：自动标记难记单词
-- **记忆曲线**：可视化复习预测
+### 开发安全
+- **代码安全**: 依赖安全扫描，漏洞检测
+- **提示词安全**: 防止提示词注入和恶意使用
+- **版本控制**: 安全的版本管理和发布流程
+- **环境隔离**: 开发、测试、生产环境隔离
 
-### 🎯 用户体验
-- **响应式设计**：支持电脑、平板、手机
-- **语音朗读**：TTS 发音功能
-- **快捷键支持**：键盘操作更高效
-- **离线缓存**：渐进式 Web 应用
+### 部署安全
+- **加密传输**: HTTPS/TLS 加密通信
+- **密钥管理**: 安全的密钥存储和轮换
+- **网络安全**: 防火墙配置和入侵检测
+- **备份恢复**: 定期备份和灾难恢复计划
 
-## 🛠️ 技术栈
+## 📚 文档和资源
 
-### 后端
-- **FastAPI**：高性能 Python Web 框架
-- **SQLAlchemy**：ORM 数据库操作
-- **JWT**：用户认证
-- **Pydantic**：数据验证
+### 核心文档
+- **CLAUDE.md**: 项目开发指南和Claude协作说明
+- **docs/claude-bluebook/**: 完整的蓝皮书文档体系
+- **docs/context-continuity-theoretical-solution.md**: 上下文连续性理论方案
+- **docs/claude-bluebook-setup.md**: 蓝皮书配置指南
 
-### 前端
-- **Vue 3**：组合式 API
-- **Element Plus**：UI 组件库
-- **Pinia**：状态管理
-- **Vite**：构建工具
+### 开发资源
+- **提示词模板**: `prompts/` 目录下的标准化模板
+- **质量标准**: `docs/claude-bluebook/03-quality-system/`
+- **开发流程**: `docs/claude-bluebook/01-workflow/`
+- **治理规范**: `governance/` 目录下的AI治理文档
 
-### 数据库
-- **SQLite**：轻量级数据库（可升级到 PostgreSQL/MySQL）
+### 支持和反馈
+- **问题反馈**: 通过 `ai_feedback/` 系统收集改进建议
+- **性能监控**: 内置的性能度量和质量监控
+- **持续改进**: 基于使用数据的框架优化
+- **社区支持**: 企业级技术支持和服务
 
-## 🔒 安全建议
+## 🎯 最佳实践
 
-1. **修改默认密钥**：
-```python
-SECRET_KEY = "your-production-secret-key-very-long-and-random"
-```
+### 开发最佳实践
+1. **启动每个开发会话前**：运行 `python3 scripts/claude-bluebook-loader.py --auto-load`
+2. **遵循质量门控**：确保每个开发阶段都通过相应的质量检查
+3. **使用标准化提示词**：从 `prompts/` 目录选择合适的模板
+4. **保持上下文连续性**：利用缓存系统在会话间保持开发状态
 
-2. **CORS 配置**：
-```python
-allow_origins=["https://your-domain.com"]  # 限制具体域名
-```
+### 团队协作最佳实践
+1. **统一框架版本**：确保团队成员使用相同版本的蓝皮书
+2. **标准化配置**：使用共享的配置文件和质量标准
+3. **定期同步**：定期更新框架和提示词模板
+4. **质量监控**：使用内置的质量度量和监控系统
 
-3. **HTTPS 部署**：使用 SSL 证书
+---
 
-4. **数据库安全**：定期备份，访问控制
+**开始您的高质量AI驱动开发之旅！** 🚀
 
-## 📱 移动端适配
-
-系统已完全适配移动端，支持：
-- 触摸手势操作
-- 响应式布局
-- PWA 渐进式应用
-- 离线使用
-
-## 🤝 技术支持
-
-如遇问题，请检查：
-1. 端口是否被占用
-2. 防火墙设置
-3. Node.js 和 Python 版本
-4. 网络连接状态
-
-祝您学习愉快！🎉
+**版权所有**: © 2025 灵境万象智能科技有限公司
+**框架版本**: Claude Bluebook v1.2.0
+**最后更新**: 2025年1月18日
